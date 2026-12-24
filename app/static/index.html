@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>本机工作助手</title>
+  <link rel="stylesheet" href="/static/styles.css?v=1.2.0" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SMS</div>
+        <div class="brand-text">
+          <strong>本机工作助手</strong>
+          <span id="brandMeta">读取中…</span>
+        </div>
+      </div>
+      <nav id="nav" class="nav"></nav>
+      <div class="sidebar-foot">
+        <div class="pill" id="netPill">联网状态读取中</div>
+        <p class="tiny">仅本机可访问 · 数据存本地</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">总览</h1>
+          <p id="pageSub" class="sub"></p>
+        </div>
+        <div class="topbar-right">
+          <button id="searchTop" class="search-trigger" type="button" title="全局搜索（Ctrl / ⌘ + K）">
+            搜索 <kbd>Ctrl K</kbd>
+          </button>
+          <button id="intelTop" class="intel-top" type="button">
+            今日情报
+            <span id="intelTopBadge" class="intel-badge" hidden>0</span>
+          </button>
+          <div class="topbar-actions" id="pageActions"></div>
+        </div>
+      </header>
+      <div id="view" class="view"></div>
+    </main>
+  </div>
+
+  <button id="intelTab" class="intel-tab" type="button" hidden>
+    <span class="intel-tab-label">情报</span>
+    <span id="intelBadge" class="intel-badge" hidden>0</span>
+  </button>
+  <aside id="intelDrawer" class="intel-drawer" hidden>
+    <div class="intel-drawer-head">
+      <div>
+        <strong>今日情报</strong>
+        <div class="tiny" id="intelDrawerSub"></div>
+      </div>
+      <button class="btn ghost" id="intelClose">收起</button>
+    </div>
+    <div class="intel-drawer-body" id="intelBody"></div>
+  </aside>
+
+  <div id="toast" class="toast" hidden></div>
+  <div id="searchModal" class="search-modal" hidden>
+    <div class="search-card" role="dialog" aria-label="全局搜索">
+      <div class="search-head">
+        <input id="searchInput" type="search" placeholder="搜索会话消息、待办、文档、近 30 天情报…" autocomplete="off" spellcheck="false" />
+        <kbd>Esc</kbd>
+      </div>
+      <div id="searchResults" class="search-results">
+        <div class="search-empty">输入关键词开始搜索。空查询不会发请求；只在本地数据与三处目录中查找，不联网。</div>
+      </div>
+      <div class="search-foot">
+        <span>↑ ↓ 选择 · Enter 打开 · Ctrl / ⌘ + K 随时唤起</span>
+        <span id="searchCount"></span>
+      </div>
+    </div>
+  </div>
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <script src="/static/app.js?v=1.2.0"></script>
+</body>
+</html>

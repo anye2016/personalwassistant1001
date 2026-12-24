@@ -1,0 +1,5 @@
+# Keep platform launchers in the line endings their shells expect.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf
+*.command text eol=lf
